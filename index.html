@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedChain | Elektron Tibbiy Karta Tizimi</title>
+    <meta name="description" content="Blockchain asosidagi bemorlar elektron tibbiy karta va ruxsat boshqaruvi tizimi.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-aurora"></div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+    <div class="logo">
+        <span class="logo-icon">🏥</span>
+        <span class="logo-text">Med<span>Chain</span></span>
+    </div>
+
+    <div class="wallet-pill">
+        <div class="label">HAMYON</div>
+        <div class="addr" id="sidebarAddr">Ulanmagan</div>
+    </div>
+
+    <nav class="nav-menu">
+        <button class="nav-item active" onclick="showPage('dashboard')"><span class="icon">📊</span> Dashboard</button>
+        <button class="nav-item" onclick="showPage('patient')"><span class="icon">🪪</span> Mening Kartam</button>
+        <button class="nav-item" onclick="showPage('access')"><span class="icon">🔑</span> Ruxsat Boshqaruvi</button>
+        <button class="nav-item" onclick="showPage('doctor')"><span class="icon">👨‍⚕️</span> Shifokor Paneli</button>
+        <button class="nav-item" onclick="showPage('drug')"><span class="icon">💊</span> Dori Tekshirish</button>
+        <button class="nav-item" onclick="showPage('audit')"><span class="icon">📋</span> Audit Log</button>
+    </nav>
+
+    <button class="btn-connect" id="connectBtn">🔗 Hamyonni Ulash</button>
+</aside>
+
+<!-- MAIN -->
+<main class="main-content">
+
+    <!-- ===== DASHBOARD ===== -->
+    <div class="page active" id="page-dashboard">
+        <div class="page-header">
+            <h1>📊 Dashboard</h1>
+            <p>MedChain — Blockchain asosidagi elektron tibbiy karta tizimi</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card cyan">
+                <div class="stat-value" id="stat-patients">—</div>
+                <div class="stat-label">Ro'yxatdan o'tgan Bemorlar</div>
+            </div>
+            <div class="stat-card green">
+                <div class="stat-value" id="stat-records">—</div>
+                <div class="stat-label">Jami Tibbiy Yozuvlar</div>
+            </div>
+            <div class="stat-card purple">
+                <div class="stat-value" id="stat-doctors">—</div>
+                <div class="stat-label">Faol Shifokorlar</div>
+            </div>
+            <div class="stat-card yellow">
+                <div class="stat-value" id="stat-drugs">—</div>
+                <div class="stat-label">Tekshirilgan Dorilar</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">ℹ️ Qanday Ishlaydi?</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+                <div>
+                    <p style="font-weight:600;margin-bottom:8px;color:var(--cyan)">👤 Bemor sifatida:</p>
+                    <ul style="color:var(--muted);font-size:0.9rem;line-height:2;padding-left:16px;">
+                        <li>"Mening Kartam" da ro'yxatdan o'ting</li>
+                        <li>Shifokorlarga kirish ruxsati bering/oling</li>
+                        <li>O'z tibbiy yozuvlaringizni ko'ring</li>
+                    </ul>
+                </div>
+                <div>
+                    <p style="font-weight:600;margin-bottom:8px;color:var(--green)">👨‍⚕️ Shifokor sifatida:</p>
+                    <ul style="color:var(--muted);font-size:0.9rem;line-height:2;padding-left:16px;">
+                        <li>Ruxsat berilgan bemorlarni ko'ring</li>
+                        <li>Yangi tashxis va davolanish qo'shing</li>
+                        <li>Dori haqiqiyligini tekshiring</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">⚙️ Kontrakt Sozlamalari</div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>KONTRAKT MANZILI</label>
+                    <input id="contractAddressInput" type="text" placeholder="0x Deploy qilingandan so'ng kiriting...">
+                </div>
+                <div class="form-group" style="justify-content:flex-end;">
+                    <label>&nbsp;</label>
+                    <button class="btn btn-primary" onclick="setContractAddress()">💾 Saqlash</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MENING KARTAM (BEMOR) ===== -->
+    <div class="page" id="page-patient">
+        <div class="page-header">
+            <h1>🪪 Mening Elektron Kartam</h1>
+            <p>Blockchain'da saqlangan shaxsiy tibbiy ma'lumotlaringiz</p>
+        </div>
+
+        <div class="card" id="registerPatientCard">
+            <div class="card-title">📝 Ro'yxatdan O'tish</div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>TO'LIQ ISM</label>
+                    <input id="patientName" type="text" placeholder="Alisher Navоiy">
+                </div>
+                <div class="form-group">
+                    <label>TUG'ILGAN YILI</label>
+                    <input id="patientBirth" type="number" placeholder="1990" min="1900" max="2010">
+                </div>
+                <div class="form-group">
+                    <label>QON GURUHI</label>
+                    <select id="patientBlood">
+                        <option value="">Tanlang...</option>
+                        <option>A(II)+</option><option>A(II)-</option>
+                        <option>B(III)+</option><option>B(III)-</option>
+                        <option>AB(IV)+</option><option>AB(IV)-</option>
+                        <option>0(I)+</option><option>0(I)-</option>
+                    </select>
+                </div>
+            </div>
+            <br>
+            <button class="btn btn-primary" onclick="registerPatient()">✅ Elektron Karta Yaratish</button>
+        </div>
+
+        <div class="card" id="patientInfoCard" style="display:none">
+            <div class="card-title">👤 Bemor Ma'lumotlari</div>
+            <div class="stats-grid" style="margin-bottom:0">
+                <div class="stat-card cyan"><div class="stat-value" id="pi-name" style="font-size:1.2rem">—</div><div class="stat-label">Ismi</div></div>
+                <div class="stat-card green"><div class="stat-value" id="pi-birth">—</div><div class="stat-label">Tug'ilgan yili</div></div>
+                <div class="stat-card purple"><div class="stat-value" id="pi-blood">—</div><div class="stat-label">Qon guruhi</div></div>
+                <div class="stat-card yellow"><div class="stat-value" id="pi-rcount">0</div><div class="stat-label">Jami yozuvlar</div></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">📁 Tibbiy Yozuvlar</div>
+            <button class="btn btn-outline" style="margin-bottom:16px" onclick="loadMyRecords()">🔄 Yozuvlarni Yuklash</button>
+            <div class="record-list" id="myRecordsList">
+                <p style="color:var(--muted)">Hali yozuvlar yo'q yoki hali yuklanmagan.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== RUXSAT BOSHQARUVI ===== -->
+    <div class="page" id="page-access">
+        <div class="page-header">
+            <h1>🔑 Ruxsat Boshqaruvi</h1>
+            <p>Qaysi shifokor sizning ma'lumotlaringizni ko'rishini siz belgilaysiz</p>
+        </div>
+
+        <div class="card">
+            <div class="card-title">➕ Shifokorga Ruxsat Berish</div>
+            <div class="form-grid">
+                <div class="form-group full">
+                    <label>SHIFOKOR HAMYON MANZILI</label>
+                    <input id="grantDoctorAddr" type="text" placeholder="0x...">
+                </div>
+            </div>
+            <br>
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+                <button class="btn btn-green" onclick="grantAccess()">✅ Ruxsat Berish</button>
+                <button class="btn btn-danger" onclick="revokeAccess()">🚫 Ruxsatni Olish</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">📋 Ruxsat Berilgan Shifokorlar</div>
+            <div class="access-list" id="accessList">
+                <p style="color:var(--muted)">Hozircha ruxsat berilgan shifokorlar yo'q.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== SHIFOKOR PANELI ===== -->
+    <div class="page" id="page-doctor">
+        <div class="page-header">
+            <h1>👨‍⚕️ Shifokor Paneli</h1>
+            <p>Ruxsat berilgan bemorning tibbiy yozuvlarini boshqaring</p>
+        </div>
+
+        <div class="card">
+            <div class="card-title">🔍 Bemor Ma'lumotlarini Ko'rish</div>
+            <div class="form-grid">
+                <div class="form-group full">
+                    <label>BEMOR HAMYON MANZILI</label>
+                    <input id="viewPatientAddr" type="text" placeholder="0x...">
+                </div>
+            </div>
+            <br>
+            <button class="btn btn-primary" onclick="viewPatient()">📂 Ma'lumotlarni Ko'rish</button>
+        </div>
+
+        <div class="card" id="viewedPatientCard" style="display:none">
+            <div class="card-title">📋 Ko'rilayotgan Bemor</div>
+            <div class="stats-grid" style="margin-bottom:0">
+                <div class="stat-card cyan"><div class="stat-value" id="vp-name" style="font-size:1.1rem">—</div><div class="stat-label">Ismi</div></div>
+                <div class="stat-card green"><div class="stat-value" id="vp-blood">—</div><div class="stat-label">Qon guruhi</div></div>
+                <div class="stat-card yellow"><div class="stat-value" id="vp-count">0</div><div class="stat-label">Yozuvlar</div></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">➕ Yangi Tashxis / Davolanish Qo'shish</div>
+            <div class="form-grid three">
+                <div class="form-group full">
+                    <label>BEMOR MANZILI</label>
+                    <input id="addRecordPatient" type="text" placeholder="0x...">
+                </div>
+                <div class="form-group full">
+                    <label>TASHXIS</label>
+                    <input id="addDiagnosis" type="text" placeholder="Masalan: Gripp, O'tkir bronxit...">
+                </div>
+                <div class="form-group full">
+                    <label>DAVOLANISH TAVSIFI</label>
+                    <textarea id="addTreatment" placeholder="Berilgan davolanish tavsifi..."></textarea>
+                </div>
+                <div class="form-group full">
+                    <label>DORI BUYRUQNOMASI</label>
+                    <textarea id="addPrescription" placeholder="Buyurilgan dorilar ro'yxati..."></textarea>
+                </div>
+            </div>
+            <br>
+            <button class="btn btn-green" onclick="addRecord()">💾 Blockchain'ga Saqlash</button>
+        </div>
+
+        <div class="card">
+            <div class="card-title">📁 Bemor Yozuvlari</div>
+            <div class="record-list" id="doctorRecordsList">
+                <p style="color:var(--muted)">Bemor tanlanmagan.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== DORI TEKSHIRISH ===== -->
+    <div class="page" id="page-drug">
+        <div class="page-header">
+            <h1>💊 Dori Haqiqiyligini Tekshirish</h1>
+            <p>Blockchain orqali dorilarning haqiqiy yoki soxtaligini aniqlang</p>
+        </div>
+
+        <div class="card">
+            <div class="card-title">🔍 Dori Hash'ini Tekshirish</div>
+            <div class="form-grid">
+                <div class="form-group full">
+                    <label>DORI HASH KODI (0x...)</label>
+                    <input id="drugHashInput" type="text" placeholder="0x... (blockchain'dagi hash)">
+                </div>
+            </div>
+            <br>
+            <button class="btn btn-primary" onclick="verifyDrug()">🔬 Tekshirish</button>
+
+            <div class="drug-result" id="drugResult">
+                <div class="result-icon" id="drugResultIcon">✅</div>
+                <div class="result-title" id="drugResultTitle">Dori Haqiqiy!</div>
+                <div id="drugResultDetail" style="color:var(--muted);font-size:0.9rem"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">⚙️ Yangi Dori Ro'yxatdan O'tkazish (Admin)</div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>DORI NOMI</label>
+                    <input id="drugName" type="text" placeholder="Amoxicillin 500mg">
+                </div>
+                <div class="form-group">
+                    <label>ISHLAB CHIQARUVCHI</label>
+                    <input id="drugManuf" type="text" placeholder="PharmaCo Inc.">
+                </div>
+                <div class="form-group">
+                    <label>MAN'LILIK SANASI (timestamp)</label>
+                    <input id="drugExpiry" type="number" placeholder="1790000000">
+                </div>
+            </div>
+            <br>
+            <button class="btn btn-outline" onclick="registerDrug()">📋 Dorini Ro'yxatdan O'tkazish</button>
+            <div id="drugHashOutput" style="margin-top:16px;display:none" class="card" style="background:rgba(0,229,255,0.05)">
+                <div class="card-title">Yaratilgan Hash:</div>
+                <div id="drugHashValue" style="font-family:var(--mono);font-size:0.85rem;color:var(--cyan);word-break:break-all"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== AUDIT LOG ===== -->
+    <div class="page" id="page-audit">
+        <div class="page-header">
+            <h1>📋 Audit Log</h1>
+            <p>Kim, qachon, qanday ma'lumotga kirganini to'liq kuzatish</p>
+        </div>
+
+        <div class="card">
+            <div class="card-title">🕵️ Blockchain Audit Yozuvlari</div>
+            <div style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap">
+                <button class="btn btn-outline" onclick="loadAuditLog()">🔄 Yangilash</button>
+                <span style="color:var(--muted);font-size:0.85rem;align-self:center">Barcha eventlar Ethereum tarmoqiga yozilgan</span>
+            </div>
+            <div class="log-list" id="auditLogList">
+                <p style="color:var(--muted)">Audit logi hali yuklanmagan.</p>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
